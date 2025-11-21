@@ -1,6 +1,9 @@
 {
   "name": "note-app",
   "version": "1.0.0",
+  "bin": {
+    "notes": "commands/cli.js"
+  },
   "description": "simple node app",
   "main": "index.js",
   "type": "commonjs",
