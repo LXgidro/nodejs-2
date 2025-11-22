@@ -14,7 +14,7 @@
   <body>
     <div class="container">
       <h1><%=title%></h1>
-      
+  
       <form action="/" method="post" class="mb-2">
         <div class="form-group mb-2">
           <input type="text" class="form-control" name="title" required />
@@ -25,19 +25,30 @@
       <div class="card">
         <ul class="list-group">
           <% for (let i =0; i<notes.length;i++) { %> 
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            <span class="note-title"><%=notes[i].title%></span>
-            <div>
-            <button class="btn btn-warning btn-sm me-1" data-type="edit" data-id="<%= notes[i].id%>">Edit</button>
-            <button class="btn btn-danger btn-sm" data-type="remove" data-id="<%= notes[i].id%>">&times;</button>
-            </div>
-          </li>
-          <%} %>
-        </ul>
-      </div>
-    <%} else { %>
-      <p>No notes!</p>
-    <%} %>
+<li class="list-group-item d-flex justify-content-between align-items-center">
+  <div class="note-content">
+    <span class="note-title"><%=notes[i].title%></span>
+    <div class="edit-form" style="display: none;">
+      <input type="text" class="form-control edit-input" value="<%=notes[i].title%>">
+    </div>
+  </div>
+  <div class="note-actions">
+    <div class="default-actions">
+      <button class="btn btn-warning btn-sm me-1 edit-btn" data-id="<%= notes[i].id%>">Edit</button>
+      <button class="btn btn-danger btn-sm remove-btn" data-type="remove" data-id="<%= notes[i].id%>">&times;</button>
+    </div>
+    <div class="edit-actions" style="display: none;">
+      <button class="btn btn-success btn-sm me-1 save-btn">Save</button>
+      <button class="btn btn-secondary btn-sm cancel-btn">Cancel</button>
+    </div>
+  </div>
+</li>
+  <%} %>
+  </ul>
+  </div>
+  <%} else { %>
+    <p>No notes!</p>
+  <%} %>
     </div>
     <script src="/app.js"></script>
   </body>
